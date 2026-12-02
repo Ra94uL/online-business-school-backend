@@ -1,6 +1,7 @@
 package com.example.onlinebusinessschoolbackend.model;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
@@ -33,6 +34,7 @@ public class Account {
 
     @NotBlank
     @Size(max = 300)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false,length = 300)
     private String password_hash;
 
