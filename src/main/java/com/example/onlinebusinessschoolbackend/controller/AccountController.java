@@ -1,8 +1,6 @@
 package com.example.onlinebusinessschoolbackend.controller;
 
-import com.example.onlinebusinessschoolbackend.dto.AccountRequest;
-import com.example.onlinebusinessschoolbackend.dto.AccountResponse;
-import com.example.onlinebusinessschoolbackend.entity.Account;
+import com.example.onlinebusinessschoolbackend.model.Account;
 import com.example.onlinebusinessschoolbackend.repository.AccountRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,29 +20,29 @@ public class AccountController {
     }
 
     @GetMapping
-    public List<AccountResponse> getAll() {
-        return repository.findAll().stream().map(AccountResponse::from).toList();
+    public List<Account> getAll() {
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountResponse> getById(@PathVariable Integer id) {
-        return repository.findById(id).map(a -> ResponseEntity.ok(AccountResponse.from(a)))
+    public ResponseEntity<Account> getById(@PathVariable Integer id) {
+        return repository.findById(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AccountResponse create(@Valid @RequestBody AccountRequest r) {
-        Account account = new Account(r.email(), r.passwordHash());
-        return AccountResponse.from(repository.saveAndFlush(account));
+    public Account create(@Valid @RequestBody Account account) {
+        account.setAccount_id(0);
+        return repository.saveAndFlush(account);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<AccountResponse> update(@PathVariable Integer id, @Valid @RequestBody AccountRequest r) {
+    public ResponseEntity<Account> update(@PathVariable Integer id, @Valid @RequestBody Account r) {
         return repository.findById(id).map(a -> {
-            a.setEmail(r.email());
-            a.setPasswordHash(r.passwordHash());
-            return ResponseEntity.ok(AccountResponse.from(repository.saveAndFlush(a)));
+            a.setEmail(r.getEmail());
+            a.setPassword_hash(r.getPassword_hash());
+            return ResponseEntity.ok(repository.saveAndFlush(a));
         }).orElse(ResponseEntity.notFound().build());
     }
 

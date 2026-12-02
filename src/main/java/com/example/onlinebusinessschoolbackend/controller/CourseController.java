@@ -1,8 +1,6 @@
 package com.example.onlinebusinessschoolbackend.controller;
 
-import com.example.onlinebusinessschoolbackend.dto.CourseRequest;
-import com.example.onlinebusinessschoolbackend.dto.CourseResponse;
-import com.example.onlinebusinessschoolbackend.entity.Course;
+import com.example.onlinebusinessschoolbackend.model.Course;
 import com.example.onlinebusinessschoolbackend.repository.CourseRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,35 +20,34 @@ public class CourseController {
     }
 
     @GetMapping
-    public List<CourseResponse> getAll() {
-        return repository.findAll().stream().map(CourseResponse::from).toList();
+    public List<Course> getAll() {
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CourseResponse> getById(@PathVariable Integer id) {
-        return repository.findById(id).map(c -> ResponseEntity.ok(CourseResponse.from(c)))
+    public ResponseEntity<Course> getById(@PathVariable Integer id) {
+        return repository.findById(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CourseResponse create(@Valid @RequestBody CourseRequest r) {
-        Course course = new Course(r.courseCode(), r.title(), r.description(), r.duration(),
-                r.durationUnit(), r.price(), r.imageUrl());
-        return CourseResponse.from(repository.saveAndFlush(course));
+    public Course create(@Valid @RequestBody Course course) {
+        course.setCourse_id(0);
+        return repository.saveAndFlush(course);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CourseResponse> update(@PathVariable Integer id, @Valid @RequestBody CourseRequest r) {
+    public ResponseEntity<Course> update(@PathVariable Integer id, @Valid @RequestBody Course r) {
         return repository.findById(id).map(c -> {
-            c.setCourseCode(r.courseCode());
-            c.setTitle(r.title());
-            c.setDescription(r.description());
-            c.setDuration(r.duration());
-            c.setDurationUnit(r.durationUnit());
-            c.setPrice(r.price());
-            c.setImageUrl(r.imageUrl());
-            return ResponseEntity.ok(CourseResponse.from(repository.saveAndFlush(c)));
+            c.setCourse_code(r.getCourse_code());
+            c.setTitle(r.getTitle());
+            c.setDescription(r.getDescription());
+            c.setDuration(r.getDuration());
+            c.setDuration_unit(r.getDuration_unit());
+            c.setPrice(r.getPrice());
+            c.setImage_url(r.getImage_url());
+            return ResponseEntity.ok(repository.saveAndFlush(c));
         }).orElse(ResponseEntity.notFound().build());
     }
 

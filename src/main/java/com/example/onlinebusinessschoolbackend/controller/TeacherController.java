@@ -1,8 +1,6 @@
 package com.example.onlinebusinessschoolbackend.controller;
 
-import com.example.onlinebusinessschoolbackend.dto.TeacherRequest;
-import com.example.onlinebusinessschoolbackend.dto.TeacherResponse;
-import com.example.onlinebusinessschoolbackend.entity.Teacher;
+import com.example.onlinebusinessschoolbackend.model.Teacher;
 import com.example.onlinebusinessschoolbackend.repository.TeacherRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,31 +20,31 @@ public class TeacherController {
     }
 
     @GetMapping
-    public List<TeacherResponse> getAll() {
-        return repository.findAll().stream().map(TeacherResponse::from).toList();
+    public List<Teacher> getAll() {
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TeacherResponse> getById(@PathVariable Integer id) {
-        return repository.findById(id).map(t -> ResponseEntity.ok(TeacherResponse.from(t)))
+    public ResponseEntity<Teacher> getById(@PathVariable Integer id) {
+        return repository.findById(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public TeacherResponse create(@Valid @RequestBody TeacherRequest r) {
-        Teacher teacher = new Teacher(r.name(), r.phoneNumber(), r.subject(), r.country());
-        return TeacherResponse.from(repository.saveAndFlush(teacher));
+    public Teacher create(@Valid @RequestBody Teacher teacher) {
+        teacher.setTeacher_id(0);
+        return repository.saveAndFlush(teacher);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TeacherResponse> update(@PathVariable Integer id, @Valid @RequestBody TeacherRequest r) {
+    public ResponseEntity<Teacher> update(@PathVariable Integer id, @Valid @RequestBody Teacher r) {
         return repository.findById(id).map(t -> {
-            t.setName(r.name());
-            t.setPhoneNumber(r.phoneNumber());
-            t.setSubject(r.subject());
-            t.setCountry(r.country());
-            return ResponseEntity.ok(TeacherResponse.from(repository.saveAndFlush(t)));
+            t.setName(r.getName());
+            t.setPhone_number(r.getPhone_number());
+            t.setSubject(r.getSubject());
+            t.setCountry(r.getCountry());
+            return ResponseEntity.ok(repository.saveAndFlush(t));
         }).orElse(ResponseEntity.notFound().build());
     }
 

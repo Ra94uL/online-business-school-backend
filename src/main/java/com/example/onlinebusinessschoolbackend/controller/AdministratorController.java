@@ -1,9 +1,7 @@
 package com.example.onlinebusinessschoolbackend.controller;
 
-import com.example.onlinebusinessschoolbackend.dto.AdministratorRequest;
-import com.example.onlinebusinessschoolbackend.dto.AdministratorResponse;
-import com.example.onlinebusinessschoolbackend.entity.Account;
-import com.example.onlinebusinessschoolbackend.entity.Administrator;
+import com.example.onlinebusinessschoolbackend.model.Account;
+import com.example.onlinebusinessschoolbackend.model.Administrator;
 import com.example.onlinebusinessschoolbackend.repository.AccountRepository;
 import com.example.onlinebusinessschoolbackend.repository.AdministratorRepository;
 import jakarta.validation.Valid;
@@ -27,32 +25,32 @@ public class AdministratorController {
     }
 
     @GetMapping
-    public List<AdministratorResponse> getAll() {
-        return repository.findAll().stream().map(AdministratorResponse::from).toList();
+    public List<Administrator> getAll() {
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AdministratorResponse> getById(@PathVariable Integer id) {
-        return repository.findById(id).map(a -> ResponseEntity.ok(AdministratorResponse.from(a)))
+    public ResponseEntity<Administrator> getById(@PathVariable Integer id) {
+        return repository.findById(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AdministratorResponse create(@Valid @RequestBody AdministratorRequest r) {
-        Administrator admin = new Administrator(r.name(), r.phoneNumber());
-        admin.setAccount(findAccount(r.accountId()));
-        return AdministratorResponse.from(repository.saveAndFlush(admin));
+    public Administrator create(@Valid @RequestBody Administrator admin) {
+        admin.setAdmin_id(0);
+        admin.setAccount_id(findAccount(admin.getAccount_id()));
+        return repository.saveAndFlush(admin);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<AdministratorResponse> update(@PathVariable Integer id,
-                                                        @Valid @RequestBody AdministratorRequest r) {
+    public ResponseEntity<Administrator> update(@PathVariable Integer id,
+                                                @Valid @RequestBody Administrator r) {
         return repository.findById(id).map(a -> {
-            a.setName(r.name());
-            a.setPhoneNumber(r.phoneNumber());
-            a.setAccount(findAccount(r.accountId()));
-            return ResponseEntity.ok(AdministratorResponse.from(repository.saveAndFlush(a)));
+            a.setName(r.getName());
+            a.setPhone_number(r.getPhone_number());
+            a.setAccount_id(findAccount(r.getAccount_id()));
+            return ResponseEntity.ok(repository.saveAndFlush(a));
         }).orElse(ResponseEntity.notFound().build());
     }
 
@@ -65,10 +63,11 @@ public class AdministratorController {
         return ResponseEntity.noContent().build();
     }
 
-    private Account findAccount(Integer accountId) {
-        if (accountId == null) {
+    private Account findAccount(Account account) {
+        if (account == null) {
             return null;
         }
+        int accountId = account.getAccount_id();
         return accountRepository.findById(accountId).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.BAD_REQUEST, "Account " + accountId + " not found"));
     }
