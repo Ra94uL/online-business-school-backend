@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,27 +20,20 @@ import java.time.Instant;
 public class Administrator {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int admin_id;
 
     @NotBlank
-    @NotNull
-    @Max(100)
+    @Size(max = 100)
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Max(20)
+    @Size(max = 20)
     @Column(length = 20)
     private String phone_number;
 
     @OneToOne
-    @JoinColumn(name = "account_id")
-    @Column(unique = true)
+    @JoinColumn(name = "account_id", unique = true)
     private Account account_id;
 
-    @Column(insertable = false, updatable = false)
-    private Instant created;
-
-    @Column(insertable = false,updatable = false)
-    private Instant lastUpdate;
 }

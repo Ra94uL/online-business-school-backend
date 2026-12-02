@@ -31,7 +31,7 @@ public class Teacher {
 
 
     @NotNull
-    @Max(20)
+    @Size(max = 20)
     @Column(nullable = false,length = 20)
     private String phone_number;
 

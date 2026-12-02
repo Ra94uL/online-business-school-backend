@@ -5,20 +5,27 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Course {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int course_id;
 
-    @NotBlank
     @Size(max = 30)
-    @Column(unique = true)
+    @Column(unique = true, length = 30)
     private String course_code;
 
     @NotNull
@@ -46,7 +53,12 @@ public class Course {
     private String image_url;
 
     @Size(max = 50)
+    @Column(length = 50)
     private String duration_unit;
+
+    @ManyToOne
+    @JoinColumn(name = "teacher_id")
+    private Teacher teacher;
 
     @ManyToOne
     @JoinColumn(name = "admin_id")

@@ -19,25 +19,13 @@ import java.time.Instant;
 public class Role {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int role_id;
 
     @NotBlank
-    @NotNull
     @Size(max = 100 )
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String role_name;
-
-    @Column(insertable = false, updatable = false)
-    private Instant created;
-
-    @Column(insertable = false, updatable = false)
-    private Instant lastUpdate;
-
-
-
-
-
 
 }
 
