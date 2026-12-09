@@ -8,6 +8,8 @@ public class OnlineBusinessSchoolBackendApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(OnlineBusinessSchoolBackendApplication.class, args);
+
+
     }
 
 }
