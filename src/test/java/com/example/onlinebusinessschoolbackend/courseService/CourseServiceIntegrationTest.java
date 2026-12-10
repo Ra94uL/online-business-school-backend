@@ -1,4 +1,4 @@
-package com.example.onlinebusinessschoolbackend.CourseService;
+package com.example.onlinebusinessschoolbackend.courseService;
 
 import com.example.onlinebusinessschoolbackend.exception.CourseNotFoundException;
 import com.example.onlinebusinessschoolbackend.model.Course;

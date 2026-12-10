@@ -2,14 +2,19 @@
 INSERT INTO Course
 (course_id, course_code, title, description, duration, price)
 VALUES
-    (100, 'TEST100', 'Business Management', 'Test course', 6, 200);
+    (100, 'TEST100', 'Business Management', 'Test course', 6, 200),
+    (101, 'TEST101', 'Project Management',  'Course with two modules',   4, 150),
+    (102, 'TEST102', 'Entrepreneurship',    'Course without modules',    3, 100);
+
 
 INSERT INTO CourseModule
 (module_id, title, description, sequence_number, course_id)
 VALUES
     (100, 'Business Basics', 'First module', 1, 100),
     (101, 'Marketing', 'Second module', 2, 100),
-    (102, 'Finance', 'Empty module', 3, 100);
+    (102, 'Finance', 'Empty module', 3, 100),
+    (103, 'Project Planning',  'Plan a project', 1, 101),
+    (104, 'Project Delivery',  'Deliver a project', 2, 101);
 
 INSERT INTO Lecture
 (lecture_id, lecture_title, lecture_description,
