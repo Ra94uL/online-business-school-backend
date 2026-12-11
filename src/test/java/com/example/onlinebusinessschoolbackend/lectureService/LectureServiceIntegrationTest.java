@@ -1,5 +1,5 @@
 
-package com.example.onlinebusinessschoolbackend.LectureService;
+package com.example.onlinebusinessschoolbackend.lectureService;
 
 import com.example.onlinebusinessschoolbackend.model.Lecture;
 import com.example.onlinebusinessschoolbackend.service.LectureService;
