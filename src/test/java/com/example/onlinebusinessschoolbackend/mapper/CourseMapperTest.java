@@ -12,6 +12,7 @@ class CourseMapperTest {
     void toDto_mapsAllAgreedFields() {
         Course course = new Course();
         course.setCourse_id(1);
+        course.setCourse_code("JAVA101");
         course.setTitle("Java Basics");
         course.setDescription("Introduction to Java");
         course.setDuration(10);
@@ -22,6 +23,7 @@ class CourseMapperTest {
         CourseResponseDto dto = CourseMapper.toDto(course);
 
         assertEquals(1, dto.id());
+        assertEquals("JAVA101", dto.code());
         assertEquals("Java Basics", dto.title());
         assertEquals("Introduction to Java", dto.description());
         assertEquals(10, dto.duration());
