@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/courses")
 public class CourseController {
@@ -20,5 +22,13 @@ public class CourseController {
     public ResponseEntity<CourseResponseDto>getCourseById(@PathVariable int id){
         Course course=courseService.getCourseById(id);
         return ResponseEntity.ok(CourseMapper.toDto(course));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<CourseResponseDto>> getAllCourses(){
+        List<CourseResponseDto> courses=courseService.getAllCourses().stream()
+                .map(CourseMapper::toDto)
+                .toList();
+        return ResponseEntity.ok(courses);
     }
 }

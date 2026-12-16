@@ -33,6 +33,16 @@ public class CourseControllerIntegrationTest {
                 .andExpect(jsonPath("$.teacher").doesNotExist())
                 .andExpect(jsonPath("$.course_code").doesNotExist());
     }
+
+    @Test
+    @Sql("/sql/test-course-data.sql")
+    void getAllCourses_returnsCourseDtos()throws Exception{
+        mockMvc.perform(get("/courses"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(2))
+                .andExpect(jsonPath("$[0].title").value("business management"));
+    }
+
     @Test
     void getCourseById_missingCourse_returns404WithMessage()throws Exception{
         mockMvc.perform(get("/courses/999999"))
