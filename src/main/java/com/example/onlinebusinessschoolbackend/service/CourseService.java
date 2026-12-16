@@ -6,7 +6,7 @@ import com.example.onlinebusinessschoolbackend.repository.CourseRepository;
 import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import java.util.List;
 
 @Service
 public class CourseService {
@@ -27,6 +27,10 @@ public class CourseService {
 
         return course;
 
+    }
+
+    public List<Course> getAllCourses(){
+        return courseRepository.findAll();
     }
 
 }
