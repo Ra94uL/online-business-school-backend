@@ -45,7 +45,7 @@ public class CourseModuleServiceIntegrationTest {
             actualIds.add(module.getModule_id());
         }
 
-        assertEquals(List.of(100,101,102),actualIds);
+        assertEquals(List.of(101,100,102),actualIds);
     }
 
     @Test

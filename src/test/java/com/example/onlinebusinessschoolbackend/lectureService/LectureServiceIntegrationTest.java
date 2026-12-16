@@ -60,4 +60,68 @@ public class LectureServiceIntegrationTest {
 
         assertTrue(lectures.isEmpty());
     }
+    @Test
+    @Sql("/sql/test-lecture-data.sql")
+    @Transactional
+    public void returnsLecturesFromAllModulesInCourse() {
+
+        List<Lecture> lectures =
+                lectureService.getLecturesByCourseId(100);
+
+        assertEquals(4, lectures.size());
+
+        assertTrue(lectures.stream().anyMatch(
+                lecture -> lecture.getCourseModule().getModule_id() == 100
+        ));
+
+        assertTrue(lectures.stream().anyMatch(
+                lecture -> lecture.getCourseModule().getModule_id() == 101
+        ));
+    }
+
+    @Test
+    @Sql("/sql/test-lecture-data.sql")
+    @Transactional
+    public void courseLecturesAreSortedCorrectly() {
+
+        List<Lecture> lectures =
+                lectureService.getLecturesByCourseId(100);
+
+        List<Integer> lectureIds = lectures.stream()
+                .map(Lecture::getLecture_id)
+                .toList();
+
+        assertEquals(List.of(103, 101, 102, 100), lectureIds);
+    }
+
+    @Test
+    @Sql("/sql/test-lecture-data.sql")
+    @Transactional
+    public void courseWithoutLecturesReturnsEmptyList() {
+
+        List<Lecture> lectures =
+                lectureService.getLecturesByCourseId(101);
+
+        assertTrue(lectures.isEmpty());
+    }
+
+    @Test
+    @Sql("/sql/test-lecture-data.sql")
+    @Transactional
+    public void lecturesFromOtherCoursesAreExcluded() {
+
+        List<Lecture> lectures =
+                lectureService.getLecturesByCourseId(100);
+
+        assertEquals(4, lectures.size());
+
+        assertTrue(lectures.stream().allMatch(
+                lecture -> lecture.getCourseModule()
+                        .getCourse().getCourse_id() == 100
+        ));
+
+
+    }
+
+
 }
