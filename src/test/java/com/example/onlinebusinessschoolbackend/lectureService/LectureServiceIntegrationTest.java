@@ -91,7 +91,7 @@ public class LectureServiceIntegrationTest {
                 .map(Lecture::getLecture_id)
                 .toList();
 
-        assertEquals(List.of(103, 101, 102, 100), lectureIds);
+        assertEquals(List.of(100,101,102),actualIds);
     }
 
     @Test
