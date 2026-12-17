@@ -23,7 +23,7 @@ public class EnrollmentServiceIntegrationTest {
     @Transactional
     public void countConfirmedEnrollmentsByStudentAndCourse(){
 
-       Boolean count = enrollmentService.hasCourseAccess(100,100);
+       boolean count = enrollmentService.hasCourseAccess(100,100);
 
         assertTrue(count);
     }
@@ -33,7 +33,7 @@ public class EnrollmentServiceIntegrationTest {
     @Sql(("/sql/test-database-data.sql"))
     @Transactional
     public void countPENDINGEnrollmentsByStudentAndCourse(){
-        Boolean count = enrollmentService.hasCourseAccess(101,101);
+        boolean count = enrollmentService.hasCourseAccess(101,101);
 
         assertFalse(count);
     }
