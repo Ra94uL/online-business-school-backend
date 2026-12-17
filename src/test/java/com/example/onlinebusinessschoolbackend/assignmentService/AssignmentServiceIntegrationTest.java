@@ -21,7 +21,7 @@ public class AssignmentServiceIntegrationTest {
     private AssignmentService assignmentService;
 
     @Test
-    @Sql("/sql/test-assignment-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void assignmentsIncludeNoDueDateAndExcludeOtherModules() {
         List<Assignment> assignments = assignmentService.getAssignmentsByModuleId(100);
@@ -41,7 +41,7 @@ public class AssignmentServiceIntegrationTest {
     }
 
     @Test
-    @Sql("/sql/test-assignment-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void moduleWithoutAssignmentsReturnsEmptyList() {
         List<Assignment> assignments = assignmentService.getAssignmentsByModuleId(102);

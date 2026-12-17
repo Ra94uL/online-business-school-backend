@@ -20,7 +20,7 @@ public class CourseServiceIntegrationTest {
    private CourseService courseService;
 
    @Test
-   @Sql("/sql/test-course-data.sql")
+   @Sql("/sql/test-database-data.sql")
    @Transactional
    public void getCourse(){
 

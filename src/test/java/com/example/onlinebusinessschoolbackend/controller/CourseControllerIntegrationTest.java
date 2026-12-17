@@ -21,7 +21,7 @@ public class CourseControllerIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
-    @Sql("/sql/test-course-data.sql")
+    @Sql("/sql/test-database-data.sql")
     void getCourseById_existingCourse_return200WithAgreedFields()throws Exception{
         mockMvc.perform(get("/courses/2"))
                 .andExpect(status().isOk())

@@ -21,7 +21,7 @@ public class CourseModuleServiceIntegrationTest {
     private CourseModuleService courseModuleService;
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void getModulesForACourse(){
 
@@ -32,7 +32,7 @@ public class CourseModuleServiceIntegrationTest {
     }
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void returnsModulesInSequenceOrder(){
 
@@ -49,7 +49,7 @@ public class CourseModuleServiceIntegrationTest {
     }
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void returnsEmptyListWhenCourseHasNoModules(){
 
