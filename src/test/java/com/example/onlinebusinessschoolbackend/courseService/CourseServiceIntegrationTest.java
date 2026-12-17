@@ -24,7 +24,7 @@ public class CourseServiceIntegrationTest {
    @Transactional
    public void getCourse(){
 
-      Course course = courseService.getCourseById(2);
+      Course course = courseService.getCourseById(3);
 
       String title = course.getTitle();
 
