@@ -10,6 +10,74 @@ A Spring Boot backend for an online business school. The project uses Java, Mave
 - Tick only the boxes that apply and that you have verified. If you didn't run any tests, say why.
 
 
+## API DTOs
+
+The `/api/accounts`, `/api/administrators`, `/api/courses` and `/api/teachers`
+endpoints use separate request and response records in the `dto` package.
+Repositories still use JPA entities. URLs, CRUD methods and scalar JSON field
+names remain unchanged.
+
+- Accounts accept `email` and `password_hash`. Responses contain `account_id`,
+  `email` and `roles`, never `password_hash`. Requests cannot assign roles or IDs.
+  Password hashing/authentication is not implemented by this DTO change:
+  `password_hash` retains the existing API contract and must contain a hash,
+  not a plaintext password.
+- Administrators accept `name`, `phone_number` and optional `account_id`.
+- Teachers accept `name`, `phone_number`, `subject`, `country` and optional
+  `account_id`.
+- Courses accept `course_code`, `title`, `description`, `duration`, `price`,
+  `image_url`, `duration_unit` and optional `teacher_id`, `admin_id`, `teacher_ids`.
+  `title`, `description`, `duration` and `price` are required.
+
+**Relationship payload change:** relations are now numeric IDs, not nested
+entities. Administrator/teacher `account_id` is a number; course `teacher` and
+`teachers` are replaced by `teacher_id` and `teacher_ids`. Responses use the
+same ID representation and include the resource's own ID.
+Unknown referenced IDs return `400`; invalid request fields also return `400`.
+Missing resources return `404`, database conflicts return `409`.
+On `PUT`, omitted/null optional relations are cleared; omitted/null `teacher_ids`
+becomes an empty set. Use existing IDs from the corresponding endpoints.
+
+Example course request:
+
+```json
+{
+  "course_code": "JAVA",
+  "title": "Java basics",
+  "description": "Introduction to Java",
+  "duration": 10,
+  "duration_unit": "hours",
+  "price": 100,
+  "teacher_id": 1,
+  "admin_id": 1,
+  "teacher_ids": [1]
+}
+```
+
+Run the controller DTO tests without a database:
+
+```powershell
+.\mvnw.cmd "-Dtest=DtoControllerTest" test
+```
+
+The project targets Java 25. On a machine with only Java 21, the DTO tests can
+also run with `.\mvnw.cmd "-Djava.version=21" "-Dtest=DtoControllerTest" test`.
+These tests use MockMvc and mocked repositories; they do not verify MySQL
+persistence or Flyway migrations.
+
+## Course modules
+
+`GET /courses/{courseId}/modules` returns the course's modules ordered by
+`sequenceNumber` ascending. Each module contains `id`, `title`, `description`
+and `sequenceNumber`. An existing course without modules returns `200` with
+`[]`; a missing course returns `404`.
+
+Run the integration tests with Java 25 and the configured MySQL database:
+
+```powershell
+.\mvnw.cmd "-Dtest=CourseModuleControllerIntegrationTest" test
+```
+
 ## Flyway migrations
 
 - Flyway is configured to manage database changes.
