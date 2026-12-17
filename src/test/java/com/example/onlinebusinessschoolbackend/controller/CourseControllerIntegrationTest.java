@@ -23,9 +23,9 @@ public class CourseControllerIntegrationTest {
     @Test
     @Sql("/sql/test-course-data.sql")
     void getCourseById_existingCourse_return200WithAgreedFields()throws Exception{
-        mockMvc.perform(get("/courses/2"))
+        mockMvc.perform(get("/courses/3"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(2))
+                .andExpect(jsonPath("$.id").value(3))
                 .andExpect(jsonPath("$.title").value("business management"))
                 .andExpect(jsonPath("$.duration").value(6.0))
                 .andExpect(jsonPath("$.price").value(200.0))
