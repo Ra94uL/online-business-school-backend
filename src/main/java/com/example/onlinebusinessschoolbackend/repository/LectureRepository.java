@@ -1,4 +1,3 @@
-
 package com.example.onlinebusinessschoolbackend.repository;
 
 import com.example.onlinebusinessschoolbackend.model.Lecture;
@@ -16,4 +15,12 @@ public interface LectureRepository extends JpaRepository<Lecture, Integer> {
             ORDER BY l.lecture_sequence_number ASC
             """)
     List<Lecture> findLecturesByModuleId(@Param("moduleId") int moduleId);
+
+    @Query("""
+            SELECT l FROM Lecture l
+            WHERE l.courseModule.course.course_id = :courseId
+            ORDER BY l.courseModule.sequence_number ASC,
+                     l.lecture_sequence_number ASC
+            """)
+    List<Lecture> findLecturesByCourseId(@Param("courseId") int courseId);
 }
