@@ -35,6 +35,7 @@ public class EnrollmentServiceIntegrationTest {
     public void countPENDINGEnrollmentsByStudentAndCourse(){
         boolean count = enrollmentService.hasCourseAccess(101,101);
 
+
         assertFalse(count);
     }
 
