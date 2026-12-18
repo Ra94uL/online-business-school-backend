@@ -21,7 +21,7 @@ public class CourseModuleServiceIntegrationTest {
     private CourseModuleService courseModuleService;
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void getModulesForACourse(){
 
@@ -32,7 +32,7 @@ public class CourseModuleServiceIntegrationTest {
     }
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void returnsModulesInSequenceOrder(){
 
@@ -45,11 +45,11 @@ public class CourseModuleServiceIntegrationTest {
             actualIds.add(module.getModule_id());
         }
 
-        assertEquals(List.of(101,100,102),actualIds);
+        assertEquals(List.of(100,101,102),actualIds);
     }
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void returnsEmptyListWhenCourseHasNoModules(){
 

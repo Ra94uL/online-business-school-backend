@@ -21,7 +21,7 @@ public class LectureServiceIntegrationTest {
     private LectureService lectureService;
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void lecturesAreSortedCorrectly() {
 
@@ -36,7 +36,7 @@ public class LectureServiceIntegrationTest {
     }
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void lecturesFromOtherModulesAreExcluded() {
 
@@ -51,7 +51,7 @@ public class LectureServiceIntegrationTest {
     }
 
     @Test
-    @Sql("/sql/test-lecture-data.sql")
+    @Sql("/sql/test-database-data.sql")
     @Transactional
     public void moduleWithoutLecturesReturnsEmptyList() {
 
